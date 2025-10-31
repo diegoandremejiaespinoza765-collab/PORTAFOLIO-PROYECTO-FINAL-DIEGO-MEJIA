@@ -1,0 +1,116 @@
+/* ===== Terminal / Cyber theme ===== */
+:root{
+  --bg: #214048;
+  --pane: #0e1518;
+  --ink: #cde8e5;
+  --muted: #aaaf60;
+  --accent: #20e3b2; /* verde agua */
+  --accent-2: #6ee7ff; /* cian */
+  --warn: #522662;
+  --radius: 14px;
+}
+
+*{ box-sizing: border-box }
+html,body{ height:100% }
+body{
+  margin:0; color: var(--ink);
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  background:
+    radial-gradient(1200px 700px at 10% 10%, #0f161a 0%, transparent 65%),
+    radial-gradient(1200px 700px at 90% 20%, #091013 0%, transparent 65%),
+    linear-gradient(180deg, #06090a 0%, var(--bg) 100%);
+}
+
+.term-shell{ max-width: 1100px; margin: 36px auto; padding: 0 18px }
+
+/* Header estilo ventana terminal */
+.term-header{
+  display:flex; align-items:center; justify-content:space-between;
+  background: #0f171a; border: 1px solid #142227; border-bottom: none;
+  border-radius: 12px 12px 0 0; padding: 10px 12px; color: var(--muted);
+}
+.lights{ display:flex; gap:8px }
+.led{ width: 10px; height: 10px; border-radius: 50% }
+.led.red{ background:#ff5f56 }
+.led.yellow{ background:#ffbd2f }
+.led.green{ background:#27c93f }
+.path{ font-size: 12px; opacity: .85 }
+
+/* Hero */
+.hero{
+  background: var(--pane);
+  border: 1px solid #142227;
+  border-top: none;
+  border-radius: 0 0 12px 12px;
+  padding: 22px;
+  box-shadow: inset 0 0 0 1px rgba(32,227,178,.05);
+}
+.hero-title{
+  margin:0 0 6px; font-size: clamp(20px, 2.6vw, 28px);
+  color: var(--accent);
+  text-shadow: 0 0 10px rgba(32,227,178,.3);
+}
+.hero-sub{ margin:0; color: var(--muted); font-size: 14px }
+
+/* Tabs */
+.tabs{ display:flex; gap:10px; margin: 22px 0 16px; flex-wrap:wrap }
+.tab{
+  appearance:none; border:1px dashed #234045; color: var(--ink);
+  background: #0e1416; padding: 8px 14px; border-radius: 8px; cursor:pointer;
+  text-transform: lowercase; letter-spacing:.3px;
+  transition: transform .12s ease, box-shadow .2s ease, border-color .2s ease, color .2s ease;
+}
+.tab:is(:hover,:focus-visible){
+  transform: translateY(-1px);
+  outline:none; box-shadow: 0 0 0 3px rgba(32,227,178,.22);
+  border-color: var(--accent); color: var(--accent);
+}
+.tab.is-active{ border-style: solid; border-color: var(--accent); color: var(--accent) }
+
+/* Panels */
+.panel{ display:none; animation: fade .22s ease }
+.panel.is-active{ display:block }
+@keyframes fade{ from{opacity:0; transform: translateY(6px)} to{opacity:1; transform: none} }
+.panel-title{ margin: 0 0 10px; color: var(--accent-2) }
+
+/* Card */
+.card{
+  background: #0c1113; border: 1px solid #152328; border-radius: var(--radius);
+  padding: 16px; box-shadow: 0 10px 24px rgba(0,0,0,.28);
+}
+
+.facts{ list-style:none; padding:0; margin:0; display:grid; gap:10px }
+.k{ color: var(--warn) }
+
+/* Grid de proyectos */
+.grid{ list-style:none; padding:0; margin: 8px 0 0; display:grid; gap: 12px; grid-template-columns: repeat(3, minmax(0,1fr)) }
+.term-link{
+  display:block; text-decoration:none; color: var(--ink); font-weight:700; text-align:center;
+  padding: 12px 14px; border-radius: 10px; background: #0f1518; border: 1px solid #1a2d33;
+  box-shadow: 0 0 0 1px rgba(110,231,255,.06), 0 6px 18px rgba(0,0,0,.22);
+  transition: transform .12s ease, box-shadow .2s ease, color .2s ease, border-color .2s ease;
+}
+.term-link:is(:hover,:focus-visible){
+  transform: translateY(-1px);
+  border-color: var(--accent-2);
+  color: var(--accent-2);
+  box-shadow: 0 0 0 2px rgba(110,231,255,.25), 0 10px 26px rgba(0,0,0,.3);
+  outline: none;
+}
+.hint{ margin-top:10px; color: var(--muted); font-size: 12px }
+
+/* Music button */
+.music-fab{
+  position: fixed; right: 18px; bottom: 18px; width: 46px; height: 46px; border-radius: 50%; border: 0;
+  cursor:pointer; font-weight:800; font-size:18px; color:#061011; background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 12px 28px rgba(32,227,178,.25);
+  transition: transform .12s ease, filter .2s ease, box-shadow .2s ease; z-index: 10;
+}
+.music-fab:is(:hover,:focus-visible){ transform: translateY(-1px); filter: brightness(1.05); outline:none; box-shadow: 0 16px 32px rgba(110,231,255,.25) }
+
+/* Footer */
+.foot{ text-align:center; color: var(--muted); margin: 20px 0 10px; font-size: 13px }
+
+/* Responsive */
+@media (max-width: 860px){ .grid{ grid-template-columns: repeat(2, minmax(0,1fr)) } }
+@media (max-width: 520px){ .grid{ grid-template-columns: 1fr } }

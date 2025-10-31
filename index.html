@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portafolio — Diego Mejia</title>
+
+  <!-- Fuentes: JetBrains Mono (terminal) + Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Montserrat:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+  <meta name="description" content="Portafolio académico estilo terminal con pestañas y enlaces a proyectos de GitHub." />
+</head>
+<body>
+  <!-- Música de fondo (sin autoplay; se activa con el botón) -->
+  <audio id="bg-music" preload="none" loop>
+    <source src="assets/music/track.mp3" type="audio/mpeg" />
+    Tu navegador no soporta el elemento de audio.
+  </audio>
+
+  <!-- Botón flotante de música -->
+  <button id="music-toggle" class="music-fab" aria-label="Reproducir música" title="Reproducir/Pausar música">♪</button>
+
+  <div class="term-shell">
+    <header class="term-header" aria-hidden="true">
+      <div class="lights">
+        <span class="led red"></span>
+        <span class="led yellow"></span>
+        <span class="led green"></span>
+      </div>
+      <div class="path">Diego-portafolio</div>
+    </header>
+
+    <section class="hero">
+      <h1 class="hero-title">Diego Mejia — Portafolio</h1>
+      <p class="hero-sub"> Segundo semestre · Ingeniería en Sistemas · UMG</p>
+    </section>
+
+    <!-- Tabs accesibles -->
+    <nav class="tabs" role="tablist" aria-label="Secciones del portafolio">
+      <button class="tab is-active" role="tab" aria-selected="true" aria-controls="about" id="tab-about" data-tab="about">Sobre mi</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="purpose" id="tab-purpose" data-tab="purpose">Misión</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="projects" id="tab-projects" data-tab="projects">Ejercicios</button>
+    </nav>
+
+    <main class="panels">
+      <section id="about" class="panel is-active" role="tabpanel" aria-labelledby="tab-about" tabindex="-1">
+        <h2 class="panel-title">Sobre mi</h2>
+        <div class="card">
+          <ul class="facts">
+            <li><span class="k">Nombre</span>: Diego Andre Mejia Espinoza — 20 años</li>
+            <li><span class="k">Carrera</span>: Ingeniería en Sistemas, UMG (Retalhuleu)</li>
+            <li><span class="k">Pasatiempos</span>: Música, deportes, lectura, videojuegos</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="purpose" class="panel" role="tabpanel" aria-labelledby="tab-purpose" tabindex="-1" aria-hidden="true">
+        <h2 class="panel-title">Objetivo</h2>
+        <div class="card">
+          <p>
+            Presentar las soluciones a problemas utilizando <strong>codigo C++</strong>,
+            facilitando su interacción, con diseño amigable y capacidad de retroalimentación.
+          </p>
+          <p>
+            Los enlaces funcionan como <strong>logs verificables</strong> del progreso en ejercicios y prácticas.
+          </p>
+        </div>
+      </section>
+
+      <section id="projects" class="panel" role="tabpanel" aria-labelledby="tab-projects" tabindex="-1" aria-hidden="true">
+        <h2 class="panel-title">Github</h2>
+        <div class="card">
+          <ul class="grid">
+            <li><a class="term-link" target="_blank" rel="noopener" href="https://github.com/diegoandremejiaespinoza765-collab/EJERCICIO.1/blob/main/Ejercicio%231.txt">EJERCICIO 1</a></li>
+            <li><a class="term-link" target="_blank" rel="noopener" href="https://github.com/diegoandremejiaespinoza765-collab/EJERCICIO.2/blob/main/Ejercicio%232.txt">EJERCICIO 2</a></li>
+            <li><a class="term-link" target="_blank" rel="noopener" href="https://github.com/diegoandremejiaespinoza765-collab/EJERCICIO.3/blob/main/Ejercicio%233.txt">EJERCICIO 3</a></li>
+            <li><a class="term-link" target="_blank" rel="noopener" href="https://github.com/diegoandremejiaespinoza765-collab/EJERCICIO.4/blob/main/Ejercicio%234.txt">EJERCICIO 4</a></li>
+            <li><a class="term-link" target="_blank" rel="noopener" href="https://github.com/diegoandremejiaespinoza765-collab/EJERCICIO.5/blob/main/Ejercicio%235.txt">EJERCICIO 5</a></li>
+            <li><a class="term-link" target="_blank" rel="noopener" href="https://github.com/diegoandremejiaespinoza765-collab/EJERCICIO.6/blob/main/Ejercicio%236.txt">EJERCICIO 6</a></li>
+          </ul>
+          <p class="hint"></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div>© 2025 · Terminal UI · HTML + CSS + JS</div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
